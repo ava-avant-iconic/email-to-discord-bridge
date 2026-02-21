@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  email-to-discord-bridge:
+    build: .
+    image: email-to-discord-bridge:latest
+    container_name: email-to-discord-bridge
+    restart: unless-stopped
+
+    environment:
+      # IMAP Configuration
+      - IMAP_HOST=imap.gmail.com
+      - IMAP_PORT=993
+      - IMAP_USER=${IMAP_USER}
+      - IMAP_PASSWORD=${IMAP_PASSWORD}
+
+      # Discord Webhook Configuration
+      - DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL}
+      - DISCORD_WEBHOOK_USERNAME=${DISCORD_WEBHOOK_USERNAME:-Email Bridge}
+      - DISCORD_WEBHOOK_AVATAR=${DISCORD_WEBHOOK_AVATAR}
+
+      # Optional: Config file path (for complex routing rules)
+      - CONFIG_PATH=/app/config/config.json
+
+    volumes:
+      # Mount config file for persistent routing rules
+      - ./config:/app/config
+
+    networks:
+      - bridge-network
+
+networks:
+  bridge-network:
+    driver: bridge

@@ -1,0 +1,44 @@
+{
+  "name": "@ava-avant-iconic/email-to-discord-bridge",
+  "version": "1.0.0",
+  "description": "Email-to-Discord bridge service that forwards emails to Discord webhooks with configurable filters and routing",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "email",
+    "discord",
+    "webhook",
+    "bridge",
+    "forwarding",
+    "imaps",
+    "automation"
+  ],
+  "author": "AVA <ava@avant-iconic.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ava-avant-iconic/email-to-discord-bridge.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "imapflow": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  },
+  "files": [
+    "src",
+    "config",
+    "README.md",
+    "LICENSE",
+    "Dockerfile",
+    "docker-compose.yml"
+  ]
+}
